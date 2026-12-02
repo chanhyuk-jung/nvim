@@ -10,6 +10,7 @@ return {
 		"hrsh7th/cmp-path",
 		"hrsh7th/cmp-cmdline",
 		"hrsh7th/nvim-cmp",
+		"micangl/cmp-vimtex",
 	},
 	config = function()
 		require("mason-lspconfig").setup({
@@ -18,6 +19,8 @@ return {
 				"rust_analyzer",
 				"ty",
 				"ruff",
+				"ltex_plus",
+				"vtsls",
 				"oxlint",
 			},
 		})
@@ -35,7 +38,7 @@ return {
 			},
 		})
 
-		vim.lsp.enable("lua_ls")
+		require("cmp_vimtex").setup()
 
 		local cmp = require("cmp")
 		local cmp_select = { behavior = cmp.SelectBehavior.Select }
@@ -58,6 +61,7 @@ return {
 			}),
 			sources = cmp.config.sources({
 				{ name = "nvim_lsp" },
+				{ name = "vimtex" },
 			}, {
 				{ name = "buffer" },
 			}),
@@ -82,11 +86,11 @@ return {
 					vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR, float = true })
 				end)
 
-				local client = vim.lsp.get_client_by_id(ev.data.client_id)
+				-- local client = vim.lsp.get_client_by_id(ev.data.client_id)
 				-- Check if the server supports inlay hints
-				if client and client.server_capabilities.inlayHintProvider then
-					vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
-				end
+				-- if client and client.server_capabilities.inlayHintProvider then
+				--   vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+				-- end
 			end,
 		})
 
